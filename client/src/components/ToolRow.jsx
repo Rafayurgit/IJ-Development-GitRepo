@@ -1,4 +1,5 @@
 import { apiRequest } from '../api/client';
+import ToolIcon from './ToolIcon';
 
 export default function ToolRow({ tool, index }) {
   const isClickable = tool.status === 'live' || tool.status === 'beta';
@@ -13,10 +14,13 @@ export default function ToolRow({ tool, index }) {
 
   const content = (
     <>
-      <div style={{ display: 'flex', gap: 16, alignItems: 'baseline' }}>
-        <span className="mono tool-idx" style={{ fontSize: 12, color: 'var(--muted)' }}>
+      <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
+        <span className="mono tool-idx" style={{ fontSize: 12, color: 'var(--muted)', paddingTop: 2 }}>
           {String(index + 1).padStart(2, '0')}
         </span>
+        <div style={{ paddingTop: 2 }}>
+          <ToolIcon iconKey={tool.iconKey} iconUrl={tool.iconUrl} size={18} muted={!isClickable} />
+        </div>
         <div>
           <div style={{ fontWeight: 600 }}>{tool.name}</div>
           {tool.tagline && (
